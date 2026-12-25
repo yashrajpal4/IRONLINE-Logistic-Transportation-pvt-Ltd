@@ -1,0 +1,36 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 30,
+      "includeFiles": "{index.html,assets/**,lib/**,routes/**,public/**}"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.js" },
+    { "source": "/track/(.*)", "destination": "/api/index.js" },
+    { "source": "/assets/(.*)", "destination": "/api/index.js" },
+    { "source": "/portal", "destination": "/portal.html" },
+    { "source": "/portal/", "destination": "/portal.html" },
+    { "source": "/admin", "destination": "/portal.html" },
+    { "source": "/login", "destination": "/portal.html" },
+    { "source": "/", "destination": "/api/index.js" }
+  ],
+  "headers": [
+    {
+      "source": "/(portal\\.css|portal\\.js|sw\\.js|manifest\\.webmanifest)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(self), geolocation=(self), microphone=()" }
+      ]
+    }
+  ]
+}
