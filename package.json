@@ -1,0 +1,15 @@
+{
+  "name": "ironline-lms",
+  "version": "1.0.0",
+  "description": "IRONLINE Intermodal Freight Website & Full-Stack Logistics Management System (25 modules, Tax/GST Invoicing, Payments, RBAC Portals)",
+  "private": true,
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node -e \"require('./lib/env').loadEnv(); require('./lib/db').initDb(); console.log('Database initialized & seeded.');\""
+  }
+}

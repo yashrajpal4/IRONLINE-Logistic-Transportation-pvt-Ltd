@@ -1,0 +1,17 @@
+# Replace logistics.example.com with your real domain pointed at your VPS IP (A record).
+# Caddy automatically provisions & renews Let's Encrypt TLS certificates (enabling PWA install + camera QR!).
+
+logistics.example.com {
+  encode zstd gzip
+
+  request_body {
+    max_size 12MB
+  }
+
+  header {
+    Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    -Server
+  }
+
+  reverse_proxy ironline:4173
+}
