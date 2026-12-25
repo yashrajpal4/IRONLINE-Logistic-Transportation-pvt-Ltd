@@ -1,0 +1,16 @@
+{
+  "name": "IRONLINE Driver & Operations LMS",
+  "short_name": "IRONLINE",
+  "start_url": "/portal",
+  "display": "standalone",
+  "background_color": "#0a0b0c",
+  "theme_color": "#c94032",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
